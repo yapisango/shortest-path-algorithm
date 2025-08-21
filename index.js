@@ -1,10 +1,7 @@
 const shortestPath = (edges, nodeA, nodeB) => {
     const graph = buildGraph(edges)
     const queue = [[nodeA, 0]]
-    const visited = { [nodeA]: true }
-    if (!(nodeA in graph) || !(nodeB in graph)) {
-        return -1
-    }
+    const visited = new Set([nodeA])
     
     while (queue.length > 0) {
         const [currentNode, currentDistance] = queue.shift()
@@ -14,8 +11,8 @@ const shortestPath = (edges, nodeA, nodeB) => {
         }
 
         for (let neighbor of graph[currentNode]) {
-            if (!(neighbor in visited)) {
-                visited[neighbor] = true
+            if (!visited.has(neighbor)) {
+                visited.add(neighbor)
                 queue.push([neighbor, currentDistance + 1])
             }
         }
