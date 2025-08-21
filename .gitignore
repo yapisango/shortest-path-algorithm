@@ -1,0 +1,3 @@
+.gitattribute
+node_modules/
+.env
